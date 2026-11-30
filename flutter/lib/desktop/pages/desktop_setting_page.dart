@@ -1933,19 +1933,30 @@ class _NetworkState extends State<_Network> with AutomaticKeepAliveClientMixin {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       for (final id in const [kServerProfileA, kServerProfileB])
-                        Padding(
-                          padding: const EdgeInsets.only(left: 6),
-                          child: ChoiceChip(
-                            label: Text(id.toUpperCase()),
-                            selected: getActiveServerProfile() == id,
-                            onSelected: locked
-                                ? null
-                                : (_) async {
-                                    await switchServerProfile(id);
-                                    setState(() {});
-                                  },
-                          ),
-                        ),
+                        Builder(builder: (_) {
+                          final active = getActiveServerProfile() == id;
+                          return Padding(
+                            padding: const EdgeInsets.only(left: 6),
+                            child: ChoiceChip(
+                              label: Text(id.toUpperCase()),
+                              labelStyle: TextStyle(
+                                color: active ? Colors.white : null,
+                                fontWeight: active
+                                    ? FontWeight.bold
+                                    : FontWeight.normal,
+                              ),
+                              selected: active,
+                              selectedColor: Colors.green,
+                              checkmarkColor: Colors.white,
+                              onSelected: locked
+                                  ? null
+                                  : (_) async {
+                                      await switchServerProfile(id);
+                                      setState(() {});
+                                    },
+                            ),
+                          );
+                        }),
                     ],
                   ),
                 ),
