@@ -1237,7 +1237,8 @@ pub fn is_rustdesk() -> bool {
 
 #[inline]
 pub fn get_uri_prefix() -> String {
-    format!("{}://", get_app_name().to_lowercase())
+    // Keep the upstream scheme so existing platform links keep working.
+    "rustdesk://".to_owned()
 }
 
 #[cfg(target_os = "macos")]
