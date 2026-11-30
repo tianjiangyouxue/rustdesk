@@ -197,18 +197,19 @@ jobs:
 
       - name: Build msi
         run: |
+          mv ./rustdesk/rustdesk.exe ./rustdesk/SunDesk.exe
           pushd ./res/msi
-          python preprocess.py --arp -d ../../rustdesk
+          python preprocess.py --arp --app-name SunDesk -d ../../rustdesk
           nuget restore msi.sln
           msbuild msi.sln -p:Configuration=Release -p:Platform=x64 /p:TargetVersion=Windows10
           $msi = Get-ChildItem ./Package/bin/*/Release/en-us/Package.msi | Select-Object -First 1
-          mv $msi.FullName ../../SignOutput/rustdesk-custom-x64.msi
+          mv $msi.FullName ../../SignOutput/sundesk-custom-x64.msi
           popd
           Get-ChildItem ./SignOutput
 
       - name: Upload msi
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: rustdesk-custom-x64-msi
-          path: ./SignOutput/rustdesk-custom-x64.msi
+          name: sundesk-custom-x64-msi
+          path: ./SignOutput/sundesk-custom-x64.msi
           if-no-files-found: error
