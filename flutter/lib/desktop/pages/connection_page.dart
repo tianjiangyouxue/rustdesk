@@ -352,8 +352,25 @@ class _ConnectionPageState extends State<ConnectionPage>
       width: 320 + 20 * 2,
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 22),
       decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(13)),
-          border: Border.all(color: Theme.of(context).colorScheme.background)),
+          borderRadius: const BorderRadius.all(Radius.circular(16)),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0x26FFFFFF), Color(0x0DFFFFFF)],
+          ),
+          border: Border.all(color: Color(0x5900E5FF), width: 1),
+          boxShadow: [
+            BoxShadow(
+              color: Color(0x3300E5FF),
+              blurRadius: 26,
+              spreadRadius: -6,
+            ),
+            BoxShadow(
+              color: Color(0x267C4DFF),
+              blurRadius: 34,
+              spreadRadius: -8,
+            ),
+          ]),
       child: Ink(
         child: Column(
           children: [
